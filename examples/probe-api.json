@@ -1,0 +1,114 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "flux1-dev.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "your-adapter.safetensors",
+      "strength_model": 1
+    }
+  },
+  "3": {
+    "class_type": "DualCLIPLoader",
+    "inputs": {
+      "clip_name1": "clip_l.safetensors",
+      "clip_name2": "t5xxl_fp16.safetensors",
+      "type": "flux",
+      "device": "default"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "3",
+        0
+      ],
+      "text": "wide front view of a bright yellow umbrella leaning on the far left side and a black vintage bicycle parked on the far right side in front of a plain brick wall"
+    }
+  },
+  "5": {
+    "class_type": "FluxGuidance",
+    "inputs": {
+      "conditioning": [
+        "4",
+        0
+      ],
+      "guidance": 3.5
+    }
+  },
+  "6": {
+    "class_type": "LoRAXRayProbe",
+    "inputs": {
+      "base_model": [
+        "1",
+        0
+      ],
+      "lora_model": [
+        "2",
+        0
+      ],
+      "positive": [
+        "5",
+        0
+      ],
+      "seed": 60101,
+      "width": 512,
+      "height": 768
+    }
+  },
+  "7": {
+    "class_type": "PreviewImage",
+    "inputs": {
+      "images": [
+        "6",
+        2
+      ]
+    }
+  },
+  "8": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "6",
+        4
+      ]
+    }
+  },
+  "9": {
+    "class_type": "LoRAXRaySwitch",
+    "inputs": {
+      "base_model": [
+        "1",
+        0
+      ],
+      "lora_model": [
+        "2",
+        0
+      ],
+      "score": [
+        "6",
+        0
+      ],
+      "threshold": 0.2
+    }
+  },
+  "10": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "9",
+        1
+      ]
+    }
+  }
+}

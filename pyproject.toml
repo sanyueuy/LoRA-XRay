@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lora-xray"
-version = "0.1.0"
+version = "0.2.0"
 description = "An early-step FLUX.1 LoRA probe and a reproducible 36-adapter benchmark"
 readme = "README.md"
 license = "MIT"
@@ -24,6 +24,7 @@ flux = [
 lora-xray = "lora_xray.__main__:main"
 
 [project.urls]
+"Research article" = "https://aimai.me/posts/2026-11-23-when-lora-breaks-composition/"
 Repository = "https://github.com/sanyueuy/LoRA-XRay"
 
 [tool.setuptools]
@@ -34,3 +35,8 @@ lora_xray = ["measurements.csv", "prompts.json"]
 
 [tool.ruff]
 line-length = 100
+
+# ComfyUI discovers the git checkout by its original, hyphenated directory name.
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["N999"]
+"lora_xray/__main__.py" = ["N999"]

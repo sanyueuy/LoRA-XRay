@@ -47,7 +47,11 @@ Run `python -m lora_xray benchmark`. It recomputes the proxy from the three comp
 
 High drift was defined as drift above 0.50. The low-score cutoff maximizing Youden's J on the 18 development rows was 0.19479. Applying that cutoff unchanged to the 18 holdout rows gives 12 true positives, 4 true negatives, 0 false positives and 2 false negatives. The low-score AUC is 0.9643. The total-score baseline reached 1.0000 on this same small split. Selecting a new rule after seeing those numbers needs a new holdout set.
 
-The release includes enough information to recompute the statistics. It does not include identifying adapter metadata, image-level records, third-party models, training data or the historical rendering environment. It cannot reproduce the original pixels.
+The release includes enough information to recompute the statistics. It does not include identifying adapter metadata, the full image-level dataset, third-party models, training data or the historical rendering environment. It cannot reproduce the original pixels.
+
+## The umbrella example
+
+The two images on the front page are paired final renders from the [original study](https://aimai.me/en/posts/2026-11-23-when-lora-breaks-composition/). They use prompt R1 and seed 60101, with a film adapter at strength 1.0 and a trigger only on the adapted side. The archived early scores for this **single prompt** were 0.30293 (low) and 0.41882 (total). The CSV contains four-prompt averages, so the cover numbers cannot be recovered by selecting a row. The probe measures the joint intervention here and cannot identify which object moved.
 
 ## Replications
 

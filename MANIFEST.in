@@ -1,3 +1,6 @@
 include README.zh-CN.md
 include docs/holdout.svg docs/method.md docs/plot.py
 include tests/test_*.py
+include __init__.py tests/comfy_smoke.py
+include docs/comfyui.md docs/umbrella.jpg docs/umbrella-zh.jpg
+include examples/probe.json examples/probe-api.json
