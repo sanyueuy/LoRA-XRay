@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lora-xray"
+version = "0.1.0"
+description = "An early-step FLUX.1 LoRA probe and a reproducible 36-adapter benchmark"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{name = "sanyueuy"}]
+dependencies = []
+
+[project.optional-dependencies]
+flux = [
+  "torch>=2.4,<3", "diffusers>=0.35,<0.39", "peft>=0.15,<0.19",
+  "transformers>=4.46,<5", "accelerate>=1,<2", "sentencepiece", "protobuf",
+  "safetensors>=0.5", "numpy>=1.24"
+]
+
+[project.scripts]
+lora-xray = "lora_xray.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/sanyueuy/LoRA-XRay"
+
+[tool.setuptools]
+packages = ["lora_xray"]
+
+[tool.setuptools.package-data]
+lora_xray = ["measurements.csv", "prompts.json"]
+
+[tool.ruff]
+line-length = 100
